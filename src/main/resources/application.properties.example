@@ -1,0 +1,23 @@
+# Copy this file to application.properties and set DB_URL, DB_USERNAME, DB_PASSWORD, JWT_SECRET, and DEVICE_KEY.
+server.port=8080
+spring.datasource.url=${DB_URL}
+spring.datasource.username=${DB_USERNAME}
+spring.datasource.password=${DB_PASSWORD}
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.open-in-view=false
+spring.servlet.multipart.max-file-size=5MB
+spring.servlet.multipart.max-request-size=5MB
+spring.jackson.time-zone=Asia/Kolkata
+
+wms.jwt.secret=${JWT_SECRET}
+wms.jwt.expiry-hours=12
+
+wms.cors-origins=${CORS_ORIGINS:http://localhost:5173}
+
+wms.device-key=${DEVICE_KEY}
+
+wms.layout.rows=8
+wms.layout.cols=12
+wms.layout.cell-width=2.0
+wms.layout.cell-height=2.0
+wms.default-part-no=A9M19800

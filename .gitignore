@@ -1,0 +1,10 @@
+/target/
+/bin/
+/.classpath
+/.project
+/.factorypath
+/.settings/
+/src/main/resources/application.properties
+.env
+.env.*
+!.env.example
