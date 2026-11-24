@@ -4,6 +4,7 @@ import com.enginewms.model.*;
 import com.enginewms.repo.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,13 +27,21 @@ public class DataSeeder implements CommandLineRunner {
     private final MovementLogRepository logs;
     private final PasswordEncoder encoder;
 
+    @Value("${wms.demo-accounts:true}")
+    private boolean demoAccounts;
+
+    @Value("${WMS_INITIAL_ADMIN_PASSWORD:}")
+    private String initialAdminPassword;
+
     @Override
     @Transactional
     public void run(String... args) {
-        if (users.count() == 0) {
+        if (users.count() == 0 && demoAccounts) {
             user("supervisor1", "Supervisor@123", "Shift Supervisor", Role.SUPERVISOR);
             user("forklifter1", "Forklift@123", "Fork Lifter 1", Role.FORKLIFTER);
             user("admin", "Admin@123", "System Admin", Role.ADMIN);
+        } else if (!demoAccounts && !initialAdminPassword.isBlank() && users.count() == 0) {
+            user("admin", initialAdminPassword, "System Admin", Role.ADMIN);
         }
         if (slots.count() > 0) return;
 
